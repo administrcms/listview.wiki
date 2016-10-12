@@ -9,7 +9,7 @@ $usersListView
   ->text('id', '#')
   ->text('avatar', 'Avatar') // this will output the name of the file
   ->text('name', 'Name')
-  ;
+;
 ```
 
 Each column accepts three parameters: column name, label and either an array of options or a Closure.
@@ -27,7 +27,7 @@ $usersListView
       }, 'image');
     })
     ->text('name', 'Name')
-  ;
+;
 ```
 
 ## Setting it on the column instance
@@ -44,5 +44,6 @@ $usersListView
     $column->format(function(array $row) {
       return url($row['avatar']);
     }, 'image');
-  });
+  })
+;
 ```
