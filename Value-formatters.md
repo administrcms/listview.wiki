@@ -22,7 +22,7 @@ One way to set a value formatter is using the third param and setting a Closure,
 $usersListView
   ->text('id', '#')
   ->text('avatar', 'Avatar', function(Column $column) {
-      $column->format(function(array $row){
+      $column->format(function(array $row) {
         return url($row['avatar']);
       }, 'image');
     })
@@ -46,4 +46,39 @@ $usersListView
     }, 'image');
   })
 ;
+```
+
+## Using a separate ListView class
+```php
+class UsersListView extends \Administr\ListView\ListView {
+  protected function columns()
+  {
+    // Either this way
+    $this
+      ->text('id', '#')
+      ->text('avatar', 'Avatar', function(Column $column) {
+          $column->format(function(array $row) {
+            return url($row['avatar']);
+          }, 'image');
+        })
+        ->text('name', 'Name')
+    ;
+
+    // Or like this
+    $this
+      ->text('id', '#')
+      ->text('avatar', 'Avatar')
+      ->text('name', 'Name')
+    ;
+
+    $this
+      ->column('avatar')
+      ->define(function(Column $column) {
+        $column->format(function(array $row) {
+          return url($row['avatar']);
+        }, 'image');
+      })
+    ;
+  }
+}
 ```
