@@ -1,9 +1,9 @@
 In some cases you might need to change the output value of a given column. Let's imagine that you want to make a ListView that shows the registered users with their avatars.
 
 ```php
-$users = App\User::all();
+$users = \App\User::all();
 
-$usersListView = new ListView($users);
+$usersListView = new \Administr\ListView\ListView($users);
 
 $usersListView
   ->text('id', '#')
