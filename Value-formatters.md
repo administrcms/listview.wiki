@@ -6,10 +6,10 @@ $users = App\User::all();
 $usersListView = new ListView($users);
 
 $usersListView
-->text('id', '#')
-->text('avatar', 'Avatar') // this will output the name of the file
-->text('name', 'Name')
-;
+  ->text('id', '#')
+  ->text('avatar', 'Avatar') // this will output the name of the file
+  ->text('name', 'Name')
+  ;
 ```
 
 Each column accepts three parameters: column name, label and either an array of options or a Closure.
@@ -20,29 +20,29 @@ One way to set a value formatter is using the third param and setting a Closure,
 
 ```php
 $usersListView
-->text('id', '#')
-->text('avatar', 'Avatar', function(Column $column) {
-$column->format(function(array $row){
-return url($row['avatar']);
-}, 'image');
-})
-->text('name', 'Name')
-;
+  ->text('id', '#')
+  ->text('avatar', 'Avatar', function(Column $column) {
+      $column->format(function(array $row){
+        return url($row['avatar']);
+      }, 'image');
+    })
+    ->text('name', 'Name')
+  ;
 ```
 
 ## Setting it on the column instance
 ```php
 $usersListView
-->text('id', '#')
-->text('avatar', 'Avatar')
-->text('name', 'Name')
+  ->text('id', '#')
+  ->text('avatar', 'Avatar')
+  ->text('name', 'Name')
 ;
 
 $usersListView
-->column('avatar')
-->define(function(Column $column) {
-$column->format(function(array $row){
-return url($row['avatar']);
-}, 'image');
-});
+  ->column('avatar')
+  ->define(function(Column $column) {
+    $column->format(function(array $row) {
+      return url($row['avatar']);
+    }, 'image');
+  });
 ```
